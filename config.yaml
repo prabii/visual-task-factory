@@ -1,0 +1,36 @@
+seed: 42
+output_dir: output
+
+# tasks per family per difficulty level
+families:
+  # --- main domains (real-world use cases) ---
+  warehouse:      {easy: 35, medium: 35, hard: 35}
+  circuit:        {easy: 25, medium: 25, hard: 25}
+  gauge:          {easy: 20, medium: 20, hard: 20}   # factory / plant control panels
+  logic:          {easy: 20, medium: 20, hard: 20}   # electronics logic boards
+  # --- general baseline families ---
+  bar_chart:      {easy: 20, medium: 20, hard: 20}
+  grid_path:      {easy: 20, medium: 20, hard: 20}
+  shapes_spatial: {easy: 20, medium: 20, hard: 20}
+
+# Harder set: denser racks (6-7 shelves x 11-13 slots) and bigger circuits (up to 6 blocks, 4-way parallel banks).
+# Generated after the main bank, so it never changes existing tasks. Benchmarks always include all of them.
+expert:
+  warehouse: 20
+  circuit: 20
+
+# Extra visual styles per family: each task is ALSO drawn in these looks (same question, same answer).
+styles:
+  circuit:   [sketch]     # hand-drawn on graph paper, photographed
+  warehouse: [camera]     # phone / CCTV capture of the rack
+  bar_chart: [scan]       # scanned printout
+  gauge:     [camera]     # CCTV / phone photo of the control panel
+  logic:     [camera]     # photo of the board
+
+# Models for `python factory.py bench`. Answers are saved, so re-running only asks what's missing.
+models:
+  - vertex:gemini-3.5-flash      # Google Cloud credits
+  - vertex:gemini-3.8-flash
+  # - vertex:gemini-4-argon      # strongest Gemini; costs more, enable if credits allow
+  # - groq:auto                  # every Groq model that passed `probe --provider groq`
+  - requesty:auto                # 15 open-weight vision models (Gemma, Qwen, Llama, Mistral, GLM...) via one Requesty key

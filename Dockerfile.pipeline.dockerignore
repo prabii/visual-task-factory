@@ -1,0 +1,16 @@
+# build context for Dockerfile.pipeline (BuildKit picks this up instead of .dockerignore)
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+output/
+*.zip
+*.tgz
+*.mp4
+*.pdf
+*.bat

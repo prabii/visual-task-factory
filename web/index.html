@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visual Task Factory · exams for vision AI, with answers you can prove</title>
+<meta name="description" content="A factory that generates image questions with provably correct answers, checks them with independent guards, and measures where vision AI models fail.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 10v12L16 29 4 22V10z' fill='%23f6f2ea' stroke='%23252d45' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='m10.5 16.5 4 4 7-8' fill='none' stroke='%23252d45' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12L16 29 4 22V10z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="m10.5 16.5 4 4 7-8" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="word">Visual Task Factory</span><small>Track 2</small>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#factory" data-view="factory">Factory</a>
+    <a href="#results" data-view="results">Results</a>
+    <a href="#tasks" data-view="tasks">Tasks</a>
+  </nav>
+  <div class="status" id="status"><i class="dot"></i><span id="status-text">connecting</span></div>
+</header>
+
+<main>
+  <!-- ======================================================= FACTORY -->
+  <section class="view" id="view-factory" aria-label="How the factory works">
+    <div id="stage" aria-hidden="true"></div>
+
+    <aside class="panel">
+      <header>
+        <h1>Can AI really read a picture? We test it.</h1>
+        <p>We make picture puzzles where we <b>already know the right answer</b>, then check which AI models get them right.</p>
+        <ol class="simple3">
+          <li><i class="s1">1</i><span><b>We draw a puzzle</b> and work out the answer in code first.</span></li>
+          <li><i class="s6">2</i><span><b>AI models try it</b>: they look at the picture and answer.</span></li>
+          <li><i class="s7">3</i><span><b>We score them</b> with fixed rules. No opinions.</span></li>
+        </ol>
+        <div class="row cta">
+          <button class="btn" id="tour">▶ Take the 1-minute tour</button>
+          <a class="btn ghost" href="#maker" id="jump-maker">Make your own puzzle ↓</a>
+        </div>
+      </header>
+      <div class="scroll">
+        <ol class="steps" id="steps"></ol>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+      <div class="maker" id="maker">
+        <h3>Make a brand-new puzzle</h3>
+        <p class="hint">1 · Pick an industry</p>
+        <div class="fams" id="mk-family" role="group" aria-label="Industry / task family"></div>
+        <p class="hint">2 · How hard, and what should the picture look like?</p>
+        <div class="row">
+          <div class="seg" id="mk-level" role="group" aria-label="Difficulty">
+            <button data-v="easy">Easy</button>
+            <button data-v="medium" aria-pressed="true">Medium</button>
+            <button data-v="hard">Hard</button>
+            <button data-v="expert" id="mk-expert" hidden>Expert</button>
+          </div>
+          <div class="seg" id="mk-style" role="group" aria-label="Look"></div>
+        </div>
+        <p class="hint">3 · What kind of question?</p>
+        <div class="row"><select id="mk-q" class="select" aria-label="Question type"></select></div>
+        <div class="row"><button class="btn" id="mk-go">Build it and watch the factory ▶</button></div>
+      </div>
+      <div class="live" id="live" hidden></div>
+    </aside>
+
+    <div class="ctrl3d">
+      <button class="btn ghost" id="pause" aria-pressed="false">Pause</button>
+      <button class="btn ghost" id="overview-cam">Whole line</button>
+      <button class="btn ghost" id="help3d" aria-expanded="false">How to move</button>
+    </div>
+    <div class="navpad" role="group" aria-label="Move the 3D camera">
+      <button data-nav="rotL" title="Turn left (Q)" aria-label="Turn left">⟲</button>
+      <button data-nav="up" title="Move forward (W / ↑)" aria-label="Move forward">▲</button>
+      <button data-nav="rotR" title="Turn right (E)" aria-label="Turn right">⟳</button>
+      <button data-nav="left" title="Move left (A / ←)" aria-label="Move left">◀</button>
+      <button data-nav="home" title="Reset view (R)" aria-label="Reset view">⌂</button>
+      <button data-nav="right" title="Move right (D / →)" aria-label="Move right">▶</button>
+      <button data-nav="tiltU" title="Look from above (Page Up)" aria-label="Look from above">⤒</button>
+      <button data-nav="down" title="Move back (S / ↓)" aria-label="Move back">▼</button>
+      <button data-nav="tiltD" title="Look from the side (Page Down)" aria-label="Look from the side">⤓</button>
+      <button data-nav="in" class="wide" title="Zoom in (+)" aria-label="Zoom in">＋</button>
+      <button data-nav="out" class="wide" title="Zoom out (−)" aria-label="Zoom out">－</button>
+    </div>
+    <div class="help3d" id="help3d-card" hidden>
+      <b>Move around the factory</b>
+      <ul>
+        <li><kbd>Drag</kbd> to turn the camera · <kbd>Right-drag</kbd> or <kbd>2 fingers</kbd> to slide</li>
+        <li><kbd>Scroll</kbd> or <kbd>pinch</kbd> to zoom (towards your mouse)</li>
+        <li>Keys: <kbd>W A S D</kbd> or arrows move · <kbd>Q</kbd>/<kbd>E</kbd> turn · <kbd>+</kbd>/<kbd>−</kbd> zoom · <kbd>R</kbd> reset</li>
+        <li><b>Click any machine</b> to learn what it does</li>
+      </ul>
+      <button class="btn ghost" id="help3d-close">Got it</button>
+    </div>
+    <div class="tourbar" id="tourbar" hidden><span id="tour-text"></span><i><b id="tour-prog"></b></i><button class="btn ghost" id="tour-stop">Stop tour</button></div>
+    <div class="legend3d" aria-hidden="true">
+      <span><i style="background:var(--paper);border:1px solid var(--ink)"></i>spec, no image yet</span>
+      <span><i style="background:var(--orange)"></i>rejected by a guard</span>
+      <span><i style="background:var(--green)"></i>passed / answered right</span>
+      <span><i style="background:var(--red)"></i>answered wrong</span>
+    </div>
+  </section>
+
+  <!-- ======================================================= RESULTS -->
+  <section class="view" id="view-results" hidden aria-label="Benchmark results">
+    <div class="page" id="results"></div>
+  </section>
+
+  <!-- ======================================================= TASKS -->
+  <section class="view" id="view-tasks" hidden aria-label="Browse tasks">
+    <div class="page">
+      <div class="filters">
+        <div class="seg" id="f-family" role="group" aria-label="Family"></div>
+        <div class="seg" id="f-style" role="group" aria-label="Look"></div>
+        <div class="seg" id="f-level" role="group" aria-label="Difficulty"></div>
+        <input class="search" id="f-q" type="search" placeholder="Search: maze, gauge, camera, expert, an ID…" aria-label="Search">
+        <span class="count" id="f-count"></span>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <div class="more"><button class="btn ghost" id="more" hidden>Show more</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Task details" aria-hidden="true">
+  <header><span class="mono" id="dr-id"></span><button class="btn ghost" id="dr-close">Close</button></header>
+  <div class="body" id="dr-body"></div>
+</aside>
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

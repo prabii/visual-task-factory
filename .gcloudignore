@@ -1,0 +1,20 @@
+# Uploaded to Cloud Build: code + web + the generated task bank (output/). Never secrets.
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+samples/
+*.bat
+*.zip
+output/run_log.txt
+output/diag_log.txt
+output/cloud_check.txt
+output/deploy_log.txt
+output/realistic/
+output/results/oracle__*.jsonl
+.git/

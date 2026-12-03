@@ -1,0 +1,44 @@
+# secrets / local config — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*service-account*.json
+*-key.txt
+
+# local environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# generated (rebuilt by `python factory.py generate`); curated copies live in samples/ and evidence/
+output/
+
+# large media and old update bundles (demo video is linked in the submission form instead)
+*.zip
+*.tgz
+*.mp4
+
+# personal deploy settings (account e-mail, cloud project id) and one-off local helper scripts
+deploy.bat
+deploy_project.txt
+deploy_url.txt
+cloud_check.bat
+diagnose.bat
+hotfix.bat
+make_clips.bat
+omni_clips.py
+run_bench.bat
+run_bench2.bat
+run_more.bat
+run_free_models.bat
+
+# organisers' guideline document (not ours to republish)
+Innodata AI Hackathon*.pdf
+run_all.bat
+run_final.bat
+diagnose.py
+aurange_visual_task_factory*.pdf
+*.pptx

@@ -1,0 +1,2875 @@
+{
+  "generator": [
+    {
+      "mutant": "grid_bfs_off_by_one",
+      "family": "grid_path",
+      "bug": "shortest path counts the start cell (off-by-one)",
+      "tasks": 18,
+      "rejected": 9,
+      "killed": true,
+      "rejected_by_question_type": {
+        "shortest_path": 9
+      }
+    },
+    {
+      "mutant": "circuit_parallel_as_series",
+      "family": "circuit",
+      "bug": "parallel resistors added as if in series",
+      "tasks": 45,
+      "rejected": 12,
+      "killed": true,
+      "rejected_by_question_type": {
+        "total_r": 6,
+        "current": 6
+      }
+    },
+    {
+      "mutant": "logic_nand_as_and",
+      "family": "logic",
+      "bug": "NAND gate evaluated as AND (missing inversion)",
+      "tasks": 33,
+      "rejected": 4,
+      "killed": true,
+      "rejected_by_question_type": {
+        "output": 3,
+        "flip": 1
+      }
+    },
+    {
+      "mutant": "gauge_needle_off_by_tick",
+      "family": "gauge",
+      "bug": "needle drawn one tick away from the value in the answer key",
+      "tasks": 24,
+      "rejected": 9,
+      "killed": true,
+      "rejected_by_question_type": {
+        "read": 9
+      }
+    },
+    {
+      "mutant": "warehouse_ignores_colour",
+      "family": "warehouse",
+      "bug": "item counter ignores the colour filter",
+      "tasks": 60,
+      "rejected": 9,
+      "killed": true,
+      "rejected_by_question_type": {
+        "count_type": 9
+      }
+    },
+    {
+      "mutant": "shapes_triangle_area",
+      "family": "shapes_spatial",
+      "bug": "triangle area uses the square formula",
+      "tasks": 36,
+      "rejected": 2,
+      "killed": true,
+      "rejected_by_question_type": {
+        "largest": 2
+      }
+    },
+    {
+      "mutant": "bar_difference_sign",
+      "family": "bar_chart",
+      "bug": "difference computed as B - A instead of A - B",
+      "tasks": 45,
+      "rejected": 9,
+      "killed": true,
+      "rejected_by_question_type": {
+        "difference": 9
+      }
+    }
+  ],
+  "answers": [
+    {
+      "family": "bar_chart",
+      "question_type": "argmax",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmax",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmax",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmin",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmin",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmin",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "compare",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "compare",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "compare",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "difference",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "difference",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "difference",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "count_above",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "count_above",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "count_above",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmax",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmax",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmax",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmin",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmin",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmin",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "compare",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "compare",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "compare",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "difference",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "difference",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "difference",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "count_above",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "count_above",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "count_above",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmax",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmax",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmax",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmin",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmin",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "argmin",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "compare",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "compare",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "compare",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "difference",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "difference",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "difference",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "count_above",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "count_above",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "bar_chart",
+      "question_type": "count_above",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "reachable",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "reachable",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "reachable",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "shortest_path",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "shortest_path",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "shortest_path",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "reachable",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "reachable",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "reachable",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "shortest_path",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "shortest_path",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "shortest_path",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "reachable",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "reachable",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "reachable",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "shortest_path",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "shortest_path",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "grid_path",
+      "question_type": "shortest_path",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "count",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "count",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "count",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "left_of",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "left_of",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "left_of",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "largest",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "largest",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "largest",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "above",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "above",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "above",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "count",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "count",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "count",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "left_of",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "left_of",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "left_of",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "largest",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "largest",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "largest",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "above",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "above",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "above",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "count",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "count",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "count",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "left_of",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "left_of",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "left_of",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "largest",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "largest",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "largest",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "above",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "above",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "shapes_spatial",
+      "question_type": "above",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_type",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_type",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_type",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_shelf",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_shelf",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_shelf",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "empty_slots",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "empty_slots",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "empty_slots",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "most_shelf",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "most_shelf",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "most_shelf",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "restock",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "restock",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "restock",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "stock_value",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "stock_value",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "stock_value",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_type",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_type",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_type",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_shelf",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_shelf",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_shelf",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "empty_slots",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "empty_slots",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "empty_slots",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "most_shelf",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "most_shelf",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "most_shelf",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "compare",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "compare",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "compare",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "restock",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "restock",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "restock",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "stock_value",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "stock_value",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "stock_value",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_type",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_type",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_type",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_shelf",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_shelf",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "count_shelf",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "empty_slots",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "empty_slots",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "empty_slots",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "most_shelf",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "most_shelf",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "most_shelf",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "compare",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "compare",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "compare",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "restock",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "restock",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "restock",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "stock_value",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "stock_value",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "warehouse",
+      "question_type": "stock_value",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "count",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "count",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "count",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "largest",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "largest",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "largest",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "relation",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "relation",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "relation",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "total_r",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "total_r",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "total_r",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "current",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "current",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "current",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "count",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "count",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "count",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "largest",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "largest",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "largest",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "relation",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "relation",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "relation",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "total_r",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "total_r",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "total_r",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "current",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "current",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "current",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "count",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "count",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "count",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "largest",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "largest",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "largest",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "relation",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "relation",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "relation",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "total_r",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "total_r",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "total_r",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "current",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "current",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "circuit",
+      "question_type": "current",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "read",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "read",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "read",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "in_red",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "in_red",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "in_red",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "read",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "read",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "read",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "in_red",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "in_red",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "in_red",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "most_full",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "most_full",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "most_full",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "read",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "read",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "read",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "in_red",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "in_red",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "in_red",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "most_full",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "most_full",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "gauge",
+      "question_type": "most_full",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output_gate",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output_gate",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output_gate",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "flip",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "flip",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "flip",
+      "level": "easy",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "gate_count",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "gate_count",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "gate_count",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output_gate",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output_gate",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output_gate",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "flip",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "flip",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "flip",
+      "level": "medium",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "gate_count",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "gate_count",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "gate_count",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output_gate",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output_gate",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "output_gate",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "flip",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "flip",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    },
+    {
+      "family": "logic",
+      "question_type": "flip",
+      "level": "hard",
+      "has_independent_solver": true,
+      "killed_by_validator": true,
+      "scorer_detects": true
+    }
+  ],
+  "images": [
+    {
+      "family": "bar_chart",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "bar_chart",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "grid_path",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "shapes_spatial",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "warehouse",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "circuit",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "gauge",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "erase_patch",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "mirror",
+      "killed": true,
+      "caught_by": [
+        "determinism"
+      ]
+    },
+    {
+      "family": "logic",
+      "mutant": "blank",
+      "killed": true,
+      "caught_by": [
+        "image",
+        "determinism"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Runs the whole pipeline in a clean container (no API keys needed):
+#   docker build -f Dockerfile.pipeline -t vtf-pipeline .
+#   docker run --rm -v "$PWD/output:/app/output" vtf-pipeline
+# To also benchmark a model, pass its key, e.g.:
+#   docker run --rm --env-file .env -v "$PWD/output:/app/output" vtf-pipeline \
+#     sh -c "python factory.py generate && python factory.py bench --models gemini:gemini-2.5-flash --limit 200"
+# (Dockerfile without suffix is the web app deployed on Google Cloud Run.)
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 MPLCONFIGDIR=/tmp/mpl MPLBACKEND=Agg PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["sh", "run_pipeline.sh"]
