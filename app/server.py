@@ -122,6 +122,11 @@ store = Store()
 _FILE_TO_SPEC = {s.replace(":", "_").replace("/", "_"): s for s in OPEN_INFO}
 
 
+KNOWN_MODELS = {   # results-file stem fragment -> display info, for models not in OPEN_MODELS
+    "groq_qwen_qwen3.8-27b": dict(label="Qwen 3.8 27B (Groq)", maker="Alibaba", price="free tier", free=True, open=True),
+}
+
+
 def model_info(name: str) -> dict:
     """name is a live spec ('requesty:google/gemma-4-31b-it') or a results file stem."""
     spec = _FILE_TO_SPEC.get(name, name)
@@ -130,7 +135,14 @@ def model_info(name: str) -> dict:
     if name in ("oracle", "random"):
         return {"spec": name, "label": {"oracle": "Oracle (answer key)", "random": "Random guesser"}[name],
                 "maker": "baseline", "price": "", "free": True, "open": True}
+    for key, info in KNOWN_MODELS.items():
+        if key in name:
+            return {"spec": spec, **info}
     label = name.replace("vertex_", "").replace("vertex:", "").replace("groq_qwen_", "Qwen ").replace("_", " ")
+    if name.startswith(("omniroute_", "omniroute:")):   # omniroute_<alias>_<model> -> "<model> (via OmniRoute)"
+        rest = re.split(r"[_:/]", name, maxsplit=2)[-1]
+        return {"spec": spec, "label": rest.replace("_", "/").split("/")[-1] + " (OmniRoute)", "maker": "",
+                "price": "via OmniRoute", "free": False, "open": False}
     if "gemini" in label:
         label = label.replace("gemini-", "Gemini ").replace("-flash", " Flash").replace("-pro", " Pro")
     return {"spec": spec, "label": label, "maker": "Google" if "gemini" in name else "",
@@ -187,6 +199,18 @@ def _acc(rows):
     return round(sum(r["correct"] for r in rows) / len(rows), 4) if rows else None
 
 
+def _wilson(rows, z=1.96):
+    """95% Wilson interval: how far the true accuracy could be from the measured one, given n."""
+    n = len(rows)
+    if not n:
+        return None, None
+    p = sum(r["correct"] for r in rows) / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return round(max(0.0, c - h), 4), round(min(1.0, c + h), 4)
+
+
 @app.get("/api/leaderboard")
 def leaderboard():
     out = []
@@ -216,6 +240,7 @@ def leaderboard():
             "open": model_info(name)["open"], "free": model_info(name)["free"],
             "kind": "baseline" if name in ("oracle", "random") else "model",
             "acc_image": _acc(img), "acc_no_image": _acc(noimg), "n": len(img), "n_no_image": len(noimg),
+            "ci": _wilson(img),
             "parse_errors": sum(r.get("parse_error", False) for r in img),
             "by_family": by("family"), "by_style": by("style"), "by_difficulty": by("difficulty"),
             "by_question_type": by("question_type"),
@@ -226,8 +251,43 @@ def leaderboard():
     # full benchmark runs first; models with only a small free-quota sample are listed after them
     for m in out:
         m["small_sample"] = m["kind"] == "model" and m["n"] < 100
+        qs = [(v["acc"], k) for k, v in m["by_question_type"].items() if v["n"] >= 3]
+        m["weakest"] = min(qs)[1] if qs and min(qs)[0] < 1 else None
     out.sort(key=lambda m: (m["kind"] != "model", m["small_sample"], -(m["acc_image"] or 0)))
     return out
+
+
+@app.get("/api/compare")
+def compare(a: str, b: str, limit: int = 24):
+    """Two models on the SAME questions (with the image): per family / question type, and the tasks where
+    exactly one of them was right."""
+    if a not in store.results or b not in store.results:
+        raise HTTPException(404, "unknown model")
+    ra, rb = store.results[a], store.results[b]
+    shared = [k for k in ra if k[1] and k in rb]
+
+    def split(key):
+        g = defaultdict(lambda: [[], []])
+        for k in shared:
+            t = store.tasks.get(k[0])
+            if t is None:
+                continue
+            g[getattr(t, key)][0].append(ra[k])
+            g[getattr(t, key)][1].append(rb[k])
+        return {c: {"a": _acc(x), "b": _acc(y), "n": len(x)} for c, (x, y) in sorted(g.items())}
+
+    disagree = []
+    for k in shared:
+        if ra[k]["correct"] != rb[k]["correct"] and k[0] in store.tasks:
+            t = store.tasks[k[0]]
+            disagree.append({**task_public(t), "a": {"correct": ra[k]["correct"], "pred": ra[k]["pred"]},
+                             "b": {"correct": rb[k]["correct"], "pred": rb[k]["pred"]}})
+    disagree.sort(key=lambda d: (d["a"]["correct"], d["family"], d["id"]))   # B-wins first, then A-wins
+    return {"a": a, "b": b, "label_a": pretty_model(a), "label_b": pretty_model(b), "shared": len(shared),
+            "acc_a": _acc([ra[k] for k in shared]), "acc_b": _acc([rb[k] for k in shared]),
+            "a_only": sum(1 for d in disagree if d["a"]["correct"]), "b_only": sum(1 for d in disagree if d["b"]["correct"]),
+            "by_family": split("family"), "by_question_type": split("question_type"),
+            "disagreements": disagree[:limit]}
 
 
 EXPERT_FAMILIES = ("warehouse", "circuit")   # families with the extra-hard level

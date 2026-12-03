@@ -30,7 +30,8 @@ const QNAME = {
   read: "Read a gauge value", in_red: "Is it in the danger zone?", most_full: "Which gauge is closest to max",
   output: "What is the output Y?", gate_count: "How many gates", output_gate: "Which gate drives Y", flip: "What if a switch flips?",
   argmax: "Highest bar", argmin: "Lowest bar", difference: "Difference between two bars", count_above: "Bars above a line",
-  shortest: "Shortest path length", reachable: "Can you reach the goal?",
+  shortest: "Shortest path length", shortest_path: "Shortest path length", reachable: "Can you reach the goal?",
+  left_of: "What is left of it?", above: "Is it above?",
 };
 const LOOK = { clean: "Clean", sketch: "Hand sketch", camera: "Camera", scan: "Scan" };
 const NAMES = {};   // spec or results-file key -> friendly label (filled from the server)
@@ -43,6 +44,7 @@ function modelName(key) {
   if (k === "oracle") return "Answer key";
   let m = k.match(/^vertex_gemini-([\d.]+)-(\w+)/); if (m) return `Gemini ${m[1]} ${m[2][0].toUpperCase() + m[2].slice(1)}`;
   m = k.match(/qwen([\d.]+)-(\w+)/); if (m) return `Qwen ${m[1]} ${m[2].toUpperCase()}`;
+  if (k.startsWith("omniroute_")) return k.split("_").slice(2).join("/").split("/").pop() + " (OmniRoute)";
   return k.replace(/^(groq|vertex|gemini|openai)_/, "").replace(/_/g, " ");
 }
 const short = (key) => modelName(key).replace("Random guesser", "Random").replace(/^Gemini /, "Gemini ").replace(/ Flash$/, " Flash");
@@ -341,16 +343,26 @@ function renderResults() {
     <section class="block">
       <h2>Leaderboard</h2>
       <p class="cap">Models with a full run (200+ answers) come first. "Small sample" models are free models limited by a daily quota, so their score is rough. "With image" = it could see the picture. "Blind" = same question, no picture (a high blind score means guessing works).</p>
-      <div style="overflow-x:auto"><table class="lb"><thead><tr><th>Model</th><th style="width:34%">With image</th><th style="width:22%">Blind</th><th>Gap</th><th>Answers</th></tr></thead><tbody>
+      <div style="overflow-x:auto"><table class="lb"><thead><tr><th>#</th><th>Model</th><th style="width:26%">With image <span class="hint" title="The thin line is the 95% range: with few answers the true score could be anywhere on it">· 95% range</span></th><th style="width:16%">Blind</th><th>Gap</th><th>Weakest skill</th><th>Answers</th></tr></thead><tbody>
       ${board.filter((m) => m.model !== "oracle").map((m) => `<tr class="${m.kind === "baseline" ? "base" : ""}"><td class="mono">${m.kind === "baseline" ? "" : models.indexOf(m) + 1}</td>
         <td class="model"><i class="mdot" style="background:${m.kind === "baseline" ? "var(--ink-3)" : SERIES[models.indexOf(m) % SERIES.length]}"></i>${esc(m.label)}
           ${m.kind === "baseline" ? "" : m.open ? `<span class="pill ok">open-source${m.free ? " · free" : ""}</span>` : `<span class="pill">paid</span>`}${m.small_sample ? `<span class="pill warn" title="Free daily quota: only ${m.n} questions so far, so this score is rough">small sample</span>` : ""}<small>${esc(m.maker || "")}</small></td>
-        <td><div class="barrow"><div class="bar"><span style="width:${(m.acc_image || 0) * 100}%;background:${m.kind === "baseline" ? "var(--ink-3)" : SERIES[models.indexOf(m) % SERIES.length]}"></span></div><em>${pct(m.acc_image, 1)}</em></div></td>
+        <td><div class="barrow"><div class="bar"><span style="width:${(m.acc_image || 0) * 100}%;background:${m.kind === "baseline" ? "var(--ink-3)" : SERIES[models.indexOf(m) % SERIES.length]}"></span>${m.ci && m.ci[0] != null ? `<b class="ci" style="left:${m.ci[0] * 100}%;width:${(m.ci[1] - m.ci[0]) * 100}%" title="95% range ${pct(m.ci[0], 1)} to ${pct(m.ci[1], 1)} (n=${m.n})"></b>` : ""}</div><em>${pct(m.acc_image, 1)}</em></div>${m.ci && m.kind === "model" ? `<small class="cirange">${pct(m.ci[0])}–${pct(m.ci[1])}</small>` : ""}</td>
         <td><div class="barrow"><div class="bar nimg"><span style="width:${(m.acc_no_image || 0) * 100}%"></span></div><em>${pct(m.acc_no_image, 1)}</em></div></td>
         <td class="gap">${m.acc_no_image != null ? ((d) => (d > 0 ? "+" : "") + d)(Math.round((m.acc_image - m.acc_no_image) * 100)) : ""}</td>
+        <td class="weak">${m.kind !== "model" ? "" : m.weakest ? esc(QNAME[m.weakest] || m.weakest.replace(/_/g, " ")) + ` <span class="mono">${pct(m.by_question_type[m.weakest].acc)}</span>` : m.kind === "model" ? `<span class="hint">none found</span>` : ""}</td>
         <td class="mono num">${fmt(m.n)}${m.parse_errors ? ` <span class="pill warn">${m.parse_errors} unparsed</span>` : ""}</td></tr>`).join("")}
       </tbody></table></div>
     </section>
+
+    ${models.length > 1 ? `<section class="block" id="h2h">
+      <h2>Head to head</h2>
+      <p class="cap">Pick two models. Both answered the <b>same questions</b> with the same image, so every difference is a real difference. Below: the tasks where exactly one of them was right. Click one to see the image and every model's answer.</p>
+      <div class="h2hpick"><select class="select" id="h2h-a" aria-label="First model">${models.map((m, i) => `<option value="${esc(m.model)}" ${i === 0 ? "selected" : ""}>${esc(m.label)}</option>`).join("")}</select>
+        <span class="vs">vs</span>
+        <select class="select" id="h2h-b" aria-label="Second model">${models.map((m, i) => `<option value="${esc(m.model)}" ${i === 1 ? "selected" : ""}>${esc(m.label)}</option>`).join("")}</select></div>
+      <div id="h2h-body"><div class="skeleton" style="height:200px"></div></div>
+    </section>` : ""}
 
     <div class="split">
       <section class="block chart">
@@ -385,11 +397,46 @@ function renderResults() {
       </section>
       <section class="block chart">
         <h2>Weakest question types</h2>
-        <p class="cap">${esc(best.label)}, lowest accuracy first.</p>
-        ${qtypeList(best)}
+        <p class="cap">Lowest accuracy first, for <select class="select inline" id="wq-model" aria-label="Model">${models.map((m) => `<option value="${esc(m.model)}">${esc(m.label)}</option>`).join("")}</select></p>
+        <div id="wq-list">${qtypeList(best)}</div>
       </section>
     </div>`;
   mount3DResults(top, rnd);
+  const wq = $("#wq-model");
+  if (wq) wq.addEventListener("change", () => { $("#wq-list").innerHTML = qtypeList(models.find((m) => m.model === wq.value)); });
+  if ($("#h2h")) {
+    const go = () => renderH2H($("#h2h-a").value, $("#h2h-b").value);
+    $("#h2h-a").addEventListener("change", go); $("#h2h-b").addEventListener("change", go); go();
+  }
+}
+async function renderH2H(a, b) {
+  const box = $("#h2h-body");
+  if (a === b) { box.innerHTML = `<div class="empty">Pick two different models.</div>`; return; }
+  box.innerHTML = `<div class="skeleton" style="height:200px"></div>`;
+  let d;
+  try { d = await api(`/api/compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`); }
+  catch { box.innerHTML = `<div class="empty">Comparison unavailable.</div>`; return; }
+  if (!d.shared) { box.innerHTML = `<div class="empty">These two models never answered the same question yet.</div>`; return; }
+  const row = (name, v) => {
+    const diff = v.a - v.b, w = Math.min(50, Math.abs(diff) * 100);
+    return `<tr><td>${esc(name)}</td><td class="mono num">${pct(v.a)}</td>
+      <td class="diffcell"><div class="diff"><span class="${diff >= 0 ? "pa" : "pb"}" style="width:${w}%;${diff >= 0 ? "right:50%" : "left:50%"}"></span><i></i></div></td>
+      <td class="mono num">${pct(v.b)}</td><td class="mono num hint">${v.n}</td></tr>`;
+  };
+  const card = (t) => `<figure data-open="${esc(t.id)}" tabindex="0" class="dis">
+      <div class="frame"><img loading="lazy" src="${t.image}" alt="${esc(FAMILY[t.family] || t.family)} task"></div>
+      <figcaption><div class="qq">${esc(lastQuestion(t.question))}</div>
+        <div class="kv">Answer <span class="mono">${esc(String(t.answer))}</span></div>
+        <div class="said2"><span class="${t.a.correct ? "ok" : "bad"}">${esc(d.label_a)}: ${esc(JSON.stringify(t.a.pred))}</span>
+        <span class="${t.b.correct ? "ok" : "bad"}">${esc(d.label_b)}: ${esc(JSON.stringify(t.b.pred))}</span></div></figcaption></figure>`;
+  box.innerHTML = `
+    <div class="h2hscore"><div><strong>${pct(d.acc_a, 1)}</strong><span>${esc(d.label_a)}</span><small>only one right: ${d.a_only}</small></div>
+      <div class="mid">on the same <b>${fmt(d.shared)}</b> questions</div>
+      <div><strong>${pct(d.acc_b, 1)}</strong><span>${esc(d.label_b)}</span><small>only one right: ${d.b_only}</small></div></div>
+    <div style="overflow-x:auto"><table class="lb h2htab"><thead><tr><th>Family</th><th>${esc(d.label_a)}</th><th style="width:36%"></th><th>${esc(d.label_b)}</th><th>n</th></tr></thead>
+      <tbody>${Object.entries(d.by_family).map(([k, v]) => row(FAMILY[k] || k, v)).join("")}</tbody></table></div>
+    <h3 class="dishead">Where they disagree (${d.a_only + d.b_only})</h3>
+    ${d.disagreements.length ? `<div class="gallery disgal">${d.disagreements.map(card).join("")}</div>` : `<div class="empty">They agree on every question.</div>`}`;
 }
 let r3 = null;
 function mount3DResults(models, rnd) {
@@ -431,7 +478,10 @@ function slopeChart(models) {
     s += `<line class="axis" x1="${x0}" x2="${x0}" y1="${top}" y2="${top + 90}"/><line class="axis" x1="${x1}" x2="${x1}" y1="${top}" y2="${top + 90}"/>`;
     s += `<text x="${x0}" y="${top - 8}" text-anchor="middle">clean</text><text x="${x1}" y="${top - 8}" text-anchor="middle">${(LOOK[lk] || lk).toLowerCase()}</text>`;
     // labels: push apart so two close values never print on top of each other
-    const spread = (pts) => { pts.sort((a, b) => a.y - b.y); for (let k = 1; k < pts.length; k++) if (pts[k].y - pts[k - 1].y < 13) pts[k].y = pts[k - 1].y + 13; return pts; };
+    const spread = (pts) => {
+      const by = {}; pts.forEach((p) => { (by[p.t] = by[p.t] || { ...p, k: 0 }).k++; });   // merge identical values
+      pts = Object.values(by).map((p) => (p.k > 1 ? { ...p, t: `${p.t} ×${p.k}`, c: "var(--ink-2)" } : p));
+      pts.sort((a, b) => a.y - b.y); for (let k = 1; k < pts.length; k++) if (pts[k].y - pts[k - 1].y < 13) pts[k].y = pts[k - 1].y + 13; return pts; };
     const L = [], R = [];
     models.forEach((m, i) => {
       const p = m.style_pairs[lk]; if (!p || p.clean == null) return;
