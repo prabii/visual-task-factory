@@ -12,7 +12,9 @@ A pipeline that generates visual question-answering tasks with answers that are 
 | Results | Gemini 3.8 Flash 98.9% and Gemini 3.5 Flash 97.2% with the image; about 22–25% without it |
 | Tests | 52 automated tests (`pytest -q`) |
 
-Live demo app (Google Cloud Run): https://visual-task-factory-iqg4m73ooq-el.a.run.app
+Live demo app (Google Cloud Run): https://visual-task-factory-iqg4m73ooq-el.a.run.app · Solution deck: [docs/solution_deck.pdf](docs/solution_deck.pdf)
+
+![Head-to-head comparison in the web app](docs/screenshots/head_to_head.png)
 
 ## The problem
 
@@ -129,7 +131,7 @@ python factory.py bench --models omniroute:auto --limit 200
 
 **Realistic images (optional).** `python factory.py realistic` asks Nano Banana (Vertex AI) to redraw our images in a photo style. A human approves each one in `review.html` / `review.csv`, and only approved images become tasks. Answers still come from the spec. This step was not used for the reported results.
 
-**Web app.** `uvicorn app.server:app` serves the 3D explorer used for the live demo (`Dockerfile` is the Cloud Run image).
+**Web app.** `uvicorn app.server:app` serves the site used for the live demo (`Dockerfile` is the Cloud Run image): a 3D walk through the factory, a leaderboard with 95% confidence ranges and each model's weakest skill, a **head-to-head** view (two models on the same questions, with the tasks where only one was right), a task explorer, and "ask a model live". Every model with saved results in `output/results/` appears automatically.
 
 ## Repository layout
 
@@ -145,7 +147,9 @@ python factory.py bench --models omniroute:auto --limit 200
 | `tests/` | unit and mutation tests |
 | `samples/` | 40 sample tasks covering every family, difficulty and look; browse `samples/README.md` |
 | `evidence/` | report, findings, mutation report, generation stats, raw model answers |
-| `app/`, `web/` | demo web app |
+| `app/`, `web/` | web app (leaderboard, head to head, task explorer, live asks) |
+| `docs/` | solution deck (PDF), app screenshots |
+| `tools/build_deck.py` | rebuilds the deck from the results (`--template <organisers' pptx> --pdf`) |
 
 ## Models and tools used (declared)
 

@@ -548,7 +548,12 @@ let qTimer; $("#f-q").addEventListener("input", (e) => { clearTimeout(qTimer); q
 $("#more").addEventListener("click", () => loadTasks(false));
 
 // show the actual question, not the instruction sentences in front of it
-function lastQuestion(q) { const parts = q.split(/(?<=[.?])\s+(?=[A-Z])/); return parts.filter((p) => p.includes("?")).pop() || parts.pop(); }
+function lastQuestion(q) {
+  const parts = q.split(/(?<=[.?])\s+(?=[A-Z])/);
+  const i = parts.map((p) => p.includes("?")).lastIndexOf(true), k = i < 0 ? parts.length - 1 : i;
+  // a short question ("What colour is it?") needs the sentence that says what "it" is
+  return k > 0 && parts[k].length < 40 && !/^(Shelves|Black cells|Items are)/.test(parts[k - 1]) ? parts[k - 1] + " " + parts[k] : parts[k];
+}
 
 async function loadTasks(reset) {
   state.tasksLoaded = true;

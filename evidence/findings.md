@@ -6,13 +6,14 @@ Built by `python factory.py findings` from the saved answers in `output/results/
 
 | model | n (image) | accuracy with image | 95% CI | blind (no image) | vision gain | parse errors |
 |---|---|---|---|---|---|---|
+| groq_qwen_qwen3.8-27b *(small sample)* | 31 | **100%** | 89.0%-100.0% | 23.5% | +76 pts | 0 |
 | openrouter_nvidia_nemotron-3-nano-omni-30b-a3b-reasoning_free *(small sample)* | 20 | **100%** | 83.9%-100% | - | - | 0 |
 | openrouter_particle-ai_particle-1_free *(small sample)* | 1 | **100%** | 20.7%-100% | - | - | 0 |
 | oracle | 920 | **100%** | 99.6%-100% | - | - | 0 |
 | requesty_google_gemma-4-31b-it *(small sample)* | 15 | **100%** | 79.6%-100% | 6.7% | +93 pts | 0 |
 | vertex_gemini-3.8-flash | 282 | **98.9%** | 96.9%-99.6% | 22.3% | +77 pts | 0 |
 | vertex_gemini-3.5-flash | 281 | **97.2%** | 94.5%-98.6% | 24.5% | +73 pts | 0 |
-| openrouter_nvidia_nemotron-3.5-super-vl_free *(small sample)* | 24 | **91.7%** | 74.2%-97.7% | - | - | 2 |
+| openrouter_nvidia_nemotron-3.5-super-vl_free | 76 | **88.2%** | 79.0%-93.6% | - | - | 9 |
 | openrouter_dots-studio_dots-3-note-preview_free *(small sample)* | 24 | **83.3%** | 64.1%-93.3% | - | - | 4 |
 | random | 920 | **16.8%** | 14.6%-19.4% | 18.4% | -2 pts | 0 |
 
@@ -22,38 +23,62 @@ Built by `python factory.py findings` from the saved answers in `output/results/
 
 Question types ranked by average accuracy over the models above (with image).
 
-| family / question type | vertex_gemini-3.5-flash | vertex_gemini-3.8-flash | average |
+| family / question type | openrouter_nvidia_nemotron-3.5-super-vl_free | vertex_gemini-3.5-flash | vertex_gemini-3.8-flash | average |
+|---|---|---|---|---|
+| grid_path / reachable | 0% (1) | 83.3% (6) | 100% (6) | 61.1% |
+| gauge / most_full | 0% (1) | 100% (4) | 100% (4) | 66.7% |
+| circuit / total_r | 40.0% (5) | 100% (14) | 100% (14) | 80.0% |
+| shapes_spatial / left_of | - | 66.7% (3) | 100% (3) | 83.3% |
+| warehouse / empty_slots | - | 75.0% (12) | 91.7% (12) | 83.3% |
+| bar_chart / difference | 66.7% (6) | 100% (6) | 100% (6) | 88.9% |
+| circuit / current | 75.0% (8) | 100% (16) | 100% (16) | 91.7% |
+| warehouse / restock | - | 91.7% (12) | 91.7% (12) | 91.7% |
+| warehouse / stock_value | - | 90.0% (10) | 100% (10) | 95.0% |
+| gauge / read | 100% (1) | 100% (8) | 87.5% (8) | 95.8% |
+| gauge / in_red | 100% (1) | 91.7% (12) | 100% (12) | 97.2% |
+| bar_chart / argmax | 100% (12) | 100% (12) | 100% (12) | 100% |
+| bar_chart / argmin | 100% (8) | 100% (8) | 100% (8) | 100% |
+| bar_chart / compare | 100% (6) | 100% (6) | 100% (6) | 100% |
+| bar_chart / count_above | 100% (6) | 100% (6) | 100% (6) | 100% |
+| circuit / count | 100% (10) | 100% (20) | 100% (20) | 100% |
+| circuit / largest | 100% (5) | 100% (14) | 100% (14) | 100% |
+| circuit / relation | 100% (6) | 100% (13) | 100% (14) | 100% |
+| grid_path / shortest_path | - | 100% (4) | 100% (4) | 100% |
+| logic / flip | - | 100% (12) | 100% (12) | 100% |
+| logic / gate_count | - | 100% (4) | 100% (4) | 100% |
+| logic / output | - | 100% (8) | 100% (8) | 100% |
+| logic / output_gate | - | 100% (6) | 100% (6) | 100% |
+| shapes_spatial / above | - | 100% (6) | 100% (6) | 100% |
+| shapes_spatial / count | - | 100% (4) | 100% (4) | 100% |
+| shapes_spatial / largest | - | 100% (3) | 100% (3) | 100% |
+| warehouse / compare | - | 100% (14) | 100% (14) | 100% |
+| warehouse / count_shelf | - | 100% (14) | 100% (14) | 100% |
+| warehouse / count_type | - | 100% (12) | 100% (12) | 100% |
+| warehouse / most_shelf | - | 100% (12) | 100% (12) | 100% |
+
+## openrouter_nvidia_nemotron-3.5-super-vl_free
+
+Overall with image: **88.2%** (n=76).
+
+**Weak spots** (below its own average):
+- circuit / total_r: 40.0% (2/5)
+- bar_chart / difference: 66.7% (4/6)
+- circuit / current: 75.0% (6/8)
+
+**Never wrong** (6+ questions each): bar_chart/argmax, bar_chart/argmin, bar_chart/compare, bar_chart/count_above, circuit/count, circuit/relation
+
+**By difficulty:** easy 96.8% (n=31), medium 94.1% (n=17), hard 85.7% (n=14), expert 64.3% (n=14)
+
+**Same question, different look (paired):** scan: clean 94.7% -> scan 94.7% (n=19); sketch: clean 86.7% -> sketch 86.7% (n=15)
+
+Example mistakes:
+
+| task | question | correct | model said |
 |---|---|---|---|
-| shapes_spatial / left_of | 66.7% (3) | 100% (3) | 83.3% |
-| warehouse / empty_slots | 75.0% (12) | 91.7% (12) | 83.3% |
-| warehouse / restock | 91.7% (12) | 91.7% (12) | 91.7% |
-| grid_path / reachable | 83.3% (6) | 100% (6) | 91.7% |
-| gauge / read | 100% (8) | 87.5% (8) | 93.8% |
-| warehouse / stock_value | 90.0% (10) | 100% (10) | 95.0% |
-| gauge / in_red | 91.7% (12) | 100% (12) | 95.8% |
-| bar_chart / argmax | 100% (12) | 100% (12) | 100% |
-| bar_chart / argmin | 100% (8) | 100% (8) | 100% |
-| bar_chart / compare | 100% (6) | 100% (6) | 100% |
-| bar_chart / count_above | 100% (6) | 100% (6) | 100% |
-| bar_chart / difference | 100% (6) | 100% (6) | 100% |
-| circuit / count | 100% (20) | 100% (20) | 100% |
-| circuit / current | 100% (16) | 100% (16) | 100% |
-| circuit / largest | 100% (14) | 100% (14) | 100% |
-| circuit / relation | 100% (13) | 100% (14) | 100% |
-| circuit / total_r | 100% (14) | 100% (14) | 100% |
-| gauge / most_full | 100% (4) | 100% (4) | 100% |
-| grid_path / shortest_path | 100% (4) | 100% (4) | 100% |
-| logic / flip | 100% (12) | 100% (12) | 100% |
-| logic / gate_count | 100% (4) | 100% (4) | 100% |
-| logic / output | 100% (8) | 100% (8) | 100% |
-| logic / output_gate | 100% (6) | 100% (6) | 100% |
-| shapes_spatial / above | 100% (6) | 100% (6) | 100% |
-| shapes_spatial / count | 100% (4) | 100% (4) | 100% |
-| shapes_spatial / largest | 100% (3) | 100% (3) | 100% |
-| warehouse / compare | 100% (14) | 100% (14) | 100% |
-| warehouse / count_shelf | 100% (14) | 100% (14) | 100% |
-| warehouse / count_type | 100% (12) | 100% (12) | 100% |
-| warehouse / most_shelf | 100% (12) | 100% (12) | 100% |
+| bar_chart-hard-0003 | What is the value for East minus the value for Delta? | 39 |  |
+| bar_chart-hard-0003-scan | What is the value for East minus the value for Delta? | 39 |  |
+| circuit-expert-0003 | What is the total (equivalent) resistance connected to the battery, in ohms? Give a number rounded to one decimal place. | 218.31 |  |
+| circuit-expert-0003-sketch | What is the total (equivalent) resistance connected to the battery, in ohms? Give a number rounded to one decimal place. | 218.31 |  |
 
 ## vertex_gemini-3.5-flash
 
